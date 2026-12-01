@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.parquet
+.ipynb_checkpoints/

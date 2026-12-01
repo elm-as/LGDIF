@@ -1,0 +1,144 @@
+{
+  "project": "LGDIF",
+  "dataset": {
+    "source": "LendingClub Defaulted Loans (2007-2011 Charged Off Cohort)",
+    "total_raw_loans": 39717,
+    "defaulted_loans": 5627,
+    "train_loans": 2371,
+    "test_loans": 3256,
+    "mean_lgd": 0.9216,
+    "zero_mass_pct": 0.3,
+    "one_mass_pct": 34.71,
+    "interior_mass_pct": 64.99,
+    "total_test_ead_usd": 28188814.68
+  },
+  "primary_kpis": {
+    "best_model": "Clipped OLS Baseline",
+    "best_crps": 0.0507,
+    "best_wasserstein_1d": 0.0208,
+    "best_rmse": 0.1214,
+    "best_pinball_q50": 0.0363,
+    "severe_downturn_ecl_delta_pct": 76.96,
+    "severe_downturn_mean_lgd": 0.9937,
+    "recovery_lift_vs_random_pct": 182.71,
+    "recovery_lift_vs_ead_only_pct": -0.03,
+    "zero_leakage_verified": true
+  },
+  "calibration_benchmark": [
+    {
+      "model_name": "Clipped OLS Baseline",
+      "rmse": 0.1214,
+      "mae": 0.0725,
+      "crps": 0.0507,
+      "pinball_q10": 0.0302,
+      "pinball_q50": 0.0363,
+      "pinball_q90": 0.008,
+      "wasserstein_1d": 0.0208,
+      "pred_one_mass_pct": 0.06,
+      "obs_one_mass_pct": 31.79,
+      "train_seconds": 0.0387
+    },
+    {
+      "model_name": "Single-Stage LightGBM",
+      "rmse": 0.124,
+      "mae": 0.0747,
+      "crps": 0.0545,
+      "pinball_q10": 0.0281,
+      "pinball_q50": 0.0373,
+      "pinball_q90": 0.0082,
+      "wasserstein_1d": 0.0218,
+      "pred_one_mass_pct": 0.49,
+      "obs_one_mass_pct": 31.79,
+      "train_seconds": 0.8154
+    },
+    {
+      "model_name": "Two-Stage Hurdle (LGBM + Beta)",
+      "rmse": 0.1243,
+      "mae": 0.0745,
+      "crps": 0.0535,
+      "pinball_q10": 0.0282,
+      "pinball_q50": 0.0366,
+      "pinball_q90": 0.008,
+      "wasserstein_1d": 0.0254,
+      "pred_one_mass_pct": 41.55,
+      "obs_one_mass_pct": 31.79,
+      "train_seconds": 1.1294
+    },
+    {
+      "model_name": "Zero-One Inflated Beta (ZOIB)",
+      "rmse": 0.1237,
+      "mae": 0.0649,
+      "crps": 0.0527,
+      "pinball_q10": 0.0262,
+      "pinball_q50": 0.0371,
+      "pinball_q90": 0.008,
+      "wasserstein_1d": 0.0277,
+      "pred_one_mass_pct": 39.99,
+      "obs_one_mass_pct": 31.79,
+      "train_seconds": 0.2379
+    }
+  ],
+  "ifrs9_stress_scenarios": [
+    {
+      "scenario_name": "Baseline (TTC)",
+      "unrate_shock_bps": 0,
+      "mean_lgd": 0.9202,
+      "downturn_lgd_uplift_pct": 0.0,
+      "total_ecl_usd": 5452903.33,
+      "ecl_delta_vs_base_usd": 0.0,
+      "ecl_delta_pct": 0.0
+    },
+    {
+      "scenario_name": "Mild Slowdown (+100 bps UNRATE)",
+      "unrate_shock_bps": 100,
+      "mean_lgd": 0.9636,
+      "downturn_lgd_uplift_pct": 4.34,
+      "total_ecl_usd": 6262666.05,
+      "ecl_delta_vs_base_usd": 809762.72,
+      "ecl_delta_pct": 14.85
+    },
+    {
+      "scenario_name": "Adverse (+200 bps UNRATE)",
+      "unrate_shock_bps": 200,
+      "mean_lgd": 0.9815,
+      "downturn_lgd_uplift_pct": 6.13,
+      "total_ecl_usd": 7619674.23,
+      "ecl_delta_vs_base_usd": 2166770.9,
+      "ecl_delta_pct": 39.74
+    },
+    {
+      "scenario_name": "Severe Recession (+450 bps UNRATE)",
+      "unrate_shock_bps": 450,
+      "mean_lgd": 0.9937,
+      "downturn_lgd_uplift_pct": 7.34,
+      "total_ecl_usd": 9649403.82,
+      "ecl_delta_vs_base_usd": 4196500.49,
+      "ecl_delta_pct": 76.96
+    }
+  ],
+  "recovery_prioritization": {
+    "top20_net_recovery_usd": 969693.84,
+    "ead_only_top20_recovery_usd": 969949.16,
+    "random_top20_recovery_usd": 342999.24,
+    "lift_vs_random_pct": 182.71,
+    "lift_vs_ead_only_pct": -0.03,
+    "profitable_accounts_pct": 85.6
+  },
+  "hyperparameters": {
+    "oot_split_year": 2011,
+    "zero_eps": 0.01,
+    "one_eps": 0.99,
+    "beta_precision_floor": 2.0,
+    "beta_precision_cap": 60.0,
+    "n_mc_crps": 250,
+    "collection_cost_usd": 150.0,
+    "vasicek_rho": 0.15,
+    "seed": 42
+  },
+  "figures": [
+    "lgdif_bimodal_distribution.png",
+    "lgdif_calibration_benchmark.png",
+    "lgdif_ifrs9_stress_ecl.png",
+    "lgdif_recovery_prioritization.png"
+  ]
+}
